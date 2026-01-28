@@ -7,11 +7,11 @@ class PopupWindowManager: NSObject {
     private var window: NSWindow?
     private var dismissTimer: Timer?
     
-    func show(deviceName: String, batteryLevel: Int) {
+    func show(info: BatteryInfo) {
         // 如果窗口已存在，先关闭
         close()
         
-        let contentView = BatteryPopupView(deviceName: deviceName, batteryLevel: batteryLevel)
+        let contentView = BatteryPopupView(info: info)
         let hostingController = NSHostingController(rootView: contentView)
         
         // 创建无边框窗口

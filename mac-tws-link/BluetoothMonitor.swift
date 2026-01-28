@@ -43,7 +43,8 @@ class BluetoothMonitor: NSObject {
         print("Device Major Class: \(deviceClass), Service Class: \(serviceClass)")
         
         // 通常 TWS 耳机会被识别为 Audio/Video 设备 (Major Class 0x04)
-        if deviceClass == .audioVideo {
+        // 4 是 kBluetoothDeviceClassMajorAudioVideo 的原始值
+        if deviceClass == 4 {
             onDeviceConnected?(device)
         }
     }
